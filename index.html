@@ -693,7 +693,12 @@
         var reportId = params.get("report_id");
 
         if (kakao === "error") {
-          showKakaoNotice("카카오 로그인이 취소되었거나 실패했습니다.");
+          var reason = params.get("reason");
+          showKakaoNotice(
+            reason
+              ? "카카오 로그인 실패: " + escapeHtml(reason)
+              : "카카오 로그인이 취소되었거나 실패했습니다."
+          );
           window.history.replaceState({}, "", "/");
           return;
         }

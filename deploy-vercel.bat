@@ -17,6 +17,7 @@ echo     SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY
 echo     TAVILY_API_KEY, NAVER_CLIENT_ID, NAVER_CLIENT_SECRET
 echo     GEMINI_API_KEY, GEMINI_MODEL
 echo     APP_BASE_URL, KAKAO_REST_API_KEY, KAKAO_REDIRECT_URI
+echo     (Client Secret 사용 시) KAKAO_CLIENT_SECRET
 echo.
 echo  4) Environment Variables 예시 (Production):
 echo     APP_BASE_URL=https://research-leohyeong.vercel.app
