@@ -45,6 +45,9 @@ module.exports = async function handler(req, res) {
         } else if (kakaoResult.login_required) {
           result.kakao_login_required = true;
           result.kakao_login_url = kakaoResult.login_url;
+        } else if (kakaoResult.skipped) {
+          result.kakao_skipped = true;
+          result.kakao_error = kakaoResult.error;
         } else if (kakaoResult.error && !kakaoResult.skipped) {
           result.kakao_error = kakaoResult.error;
         }

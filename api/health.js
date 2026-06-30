@@ -1,6 +1,6 @@
 const { getSupabaseConfig } = require("../lib/supabase");
 const { getGeminiModel } = require("../lib/gemini");
-const { isKakaoConfigured } = require("../lib/kakao");
+const { isKakaoConfigured, getKakaoDiagnostics } = require("../lib/kakao");
 
 module.exports = async function handler(req, res) {
   if (req.method !== "GET") {
@@ -18,6 +18,7 @@ module.exports = async function handler(req, res) {
     gemini_model: getGeminiModel(process.env),
     supabase_configured: Boolean(getSupabaseConfig(process.env)),
     kakao_configured: isKakaoConfigured(process.env),
+    kakao: getKakaoDiagnostics(process.env),
     app_base_url: Boolean(process.env.APP_BASE_URL),
   });
 };

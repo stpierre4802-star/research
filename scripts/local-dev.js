@@ -87,7 +87,19 @@ function createRes(res) {
 }
 
 async function handleApi(pathname, req, res) {
-  const normalized = pathname.replace(/\/+$/, "") || "/";
+  let normalized = pathname.replace(/\/+$/, "") || "/";
+
+  const kakaoSubpaths = {
+    "/api/kakao/login": "login",
+    "/api/kakao/callback": "callback",
+    "/api/kakao/status": "status",
+    "/api/kakao/logout": "logout",
+    "/api/kakao/send": "send",
+  };
+  if (kakaoSubpaths[normalized]) {
+    normalized = "/api/kakao";
+  }
+
   const relativePath = API_ROUTES[normalized];
   if (!relativePath) {
     res.writeHead(404, { "Content-Type": "application/json; charset=utf-8" });
@@ -110,6 +122,11 @@ async function handleApi(pathname, req, res) {
   url.searchParams.forEach(function (value, key) {
     query[key] = value;
   });
+
+  const kakaoAction = kakaoSubpaths[pathname.replace(/\/+$/, "") || "/"];
+  if (kakaoAction) {
+    query.action = kakaoAction;
+  }
 
   const body =
     req.method === "POST" || req.method === "PUT" || req.method === "PATCH"
