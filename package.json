@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "node scripts/local-dev.js",
     "dev:vercel": "vercel dev --listen 3000 --yes",
-    "vercel:dev": "vercel dev --listen 3000 --yes"
+    "vercel:dev": "vercel dev --listen 3000 --yes",
+    "deploy": "vercel --prod"
   },
   "devDependencies": {
     "dotenv": "^16.4.7",

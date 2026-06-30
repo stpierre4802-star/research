@@ -1,0 +1,27 @@
+@echo off
+chcp 65001 >nul 2>&1
+cd /d "%~dp0"
+
+echo.
+echo ========================================
+echo  Vercel 배포 — stpierre4802-star/research
+echo ========================================
+echo.
+echo  1) 아래 주소에서 GitHub 저장소 Import
+echo     https://vercel.com/new/import?s=https://github.com/stpierre4802-star/research
+echo.
+echo  2) Framework Preset: Other (빌드 명령 비움)
+echo.
+echo  3) Environment Variables (.env.sample 참고):
+echo     SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY
+echo     TAVILY_API_KEY, NAVER_CLIENT_ID, NAVER_CLIENT_SECRET
+echo     GEMINI_API_KEY, GEMINI_MODEL
+echo     APP_BASE_URL, KAKAO_REST_API_KEY, KAKAO_REDIRECT_URI
+echo.
+echo  4) Deploy 후 APP_BASE_URL / KAKAO_REDIRECT_URI 를
+echo     실제 Vercel URL로 업데이트하고 Redeploy
+echo.
+echo  CLI 로그인 후 배포: npx vercel login ^&^& npx vercel --prod
+echo.
+
+start "" "https://vercel.com/new/import?s=https://github.com/stpierre4802-star/research"
