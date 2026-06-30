@@ -1,0 +1,38 @@
+{
+  "version": 2,
+  "functions": {
+    "api/tavily.js": {
+      "maxDuration": 30
+    },
+    "api/search.js": {
+      "maxDuration": 30
+    },
+    "api/gemini.js": {
+      "maxDuration": 60
+    },
+    "api/research.js": {
+      "maxDuration": 60
+    },
+    "api/reports.js": {
+      "maxDuration": 15
+    },
+    "api/kakao.js": {
+      "maxDuration": 30
+    }
+  },
+  "rewrites": [
+    { "source": "/api/kakao/login", "destination": "/api/kakao?action=login" },
+    { "source": "/api/kakao/callback", "destination": "/api/kakao?action=callback" },
+    { "source": "/api/kakao/status", "destination": "/api/kakao?action=status" },
+    { "source": "/api/kakao/logout", "destination": "/api/kakao?action=logout" },
+    { "source": "/api/kakao/send", "destination": "/api/kakao?action=send" }
+  ],
+  "headers": [
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-store" }
+      ]
+    }
+  ]
+}

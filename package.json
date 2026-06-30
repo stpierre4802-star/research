@@ -1,0 +1,15 @@
+{
+  "name": "defense-research-archive",
+  "version": "1.0.0",
+  "private": true,
+  "description": "방산 리서치 아카이브 — Vercel 서버리스 API",
+  "scripts": {
+    "dev": "node scripts/local-dev.js",
+    "dev:vercel": "vercel dev --listen 3000 --yes",
+    "vercel:dev": "vercel dev --listen 3000 --yes"
+  },
+  "devDependencies": {
+    "dotenv": "^16.4.7",
+    "vercel": "^41.6.0"
+  }
+}

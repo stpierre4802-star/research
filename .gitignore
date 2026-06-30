@@ -1,0 +1,17 @@
+# Secrets & credentials
+supabase.txt
+keyword.txt
+.env
+.env.local
+.env.*.local
+!.env.example
+!.env.sample
+*.secret
+*.pem
+*.key
+credentials.json
+secrets.json
+
+# Node / Vercel
+node_modules/
+.vercel/

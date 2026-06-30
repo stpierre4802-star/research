@@ -1,0 +1,10 @@
+﻿# Secrets & credentials — never index for AI context
+supabase.txt
+.env
+.env.local
+.env.*.local
+*.secret
+*.pem
+*.key
+credentials.json
+secrets.json

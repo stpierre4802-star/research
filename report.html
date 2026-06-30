@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>보고서 — 방산 리서치 아카이브</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #f4f5f7; --surface: #fff; --border: #e2e5ea;
+      --text-primary: #1a2332; --text-secondary: #5c6573;
+      --accent: #2c4a6e; --accent-light: #eef2f7;
+    }
+    body {
+      font-family: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background: var(--bg); color: var(--text-primary); line-height: 1.6;
+    }
+    .container { max-width: 960px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+    a.back { color: var(--accent); text-decoration: none; font-size: 0.9rem; }
+    a.back:hover { text-decoration: underline; }
+    .card {
+      margin-top: 1.5rem; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 8px; padding: 1.5rem;
+    }
+    h1 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+    .meta { font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+    .label { font-size: 0.75rem; font-weight: 600; color: var(--accent); margin-bottom: 0.4rem; }
+    .block { margin-bottom: 1.25rem; }
+    .text { white-space: pre-wrap; font-size: 0.95rem; color: var(--text-primary); }
+    .summary { color: var(--text-secondary); }
+    .sources { background: var(--accent-light); padding: 1rem; border-radius: 6px; font-size: 0.9rem; }
+    .error { color: #b42318; padding: 2rem 0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a class="back" href="/">← 보고서 목록으로</a>
+    <div id="content"><p class="error">불러오는 중…</p></div>
+  </div>
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var id = params.get("id");
+      var el = document.getElementById("content");
+
+      if (!id) {
+        el.innerHTML = '<p class="error">보고서 ID가 없습니다.</p>';
+        return;
+      }
+
+      fetch("/api/reports?id=" + encodeURIComponent(id))
+        .then(function (res) {
+          return res.json().then(function (data) {
+            if (!res.ok) throw new Error(data.error || "로드 실패");
+            return data.report;
+          });
+        })
+        .then(function (report) {
+          document.title = (report.title || "보고서") + " — 방산 리서치 아카이브";
+          el.innerHTML =
+            '<article class="card">' +
+            "<h1>" + escapeHtml(report.title) + "</h1>" +
+            '<p class="meta">주제: ' + escapeHtml(report.topic) +
+            " · " + escapeHtml(formatDate(report.created_at)) + "</p>" +
+            '<div class="block"><p class="label">요약</p><p class="text summary">' +
+            escapeHtml(report.summary || "—") + "</p></div>" +
+            '<div class="block"><p class="label">본문</p><div class="text">' +
+            escapeHtml(report.content || "—") + "</div></div>" +
+            '<div class="block"><p class="label">출처</p><div class="sources">' +
+            escapeHtml(report.sources || "—") + "</div></div></article>";
+        })
+        .catch(function (err) {
+          el.innerHTML = '<p class="error">' + escapeHtml(err.message) + "</p>";
+        });
+
+      function escapeHtml(text) {
+        return String(text || "")
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      function formatDate(iso) {
+        if (!iso) return "—";
+        var d = new Date(iso);
+        if (isNaN(d.getTime())) return iso;
+        return d.getFullYear() + "." + String(d.getMonth() + 1).padStart(2, "0") +
+          "." + String(d.getDate()).padStart(2, "0");
+      }
+    })();
+  </script>
+</body>
+</html>

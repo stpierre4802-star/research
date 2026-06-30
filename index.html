@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>방산 리서치 아카이브</title>
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #f4f5f7;
+      --surface: #ffffff;
+      --border: #e2e5ea;
+      --text-primary: #1a2332;
+      --text-secondary: #5c6573;
+      --text-muted: #9aa3b0;
+      --accent: #2c4a6e;
+      --accent-light: #eef2f7;
+    }
+
+    body {
+      font-family: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background-color: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 4rem;
+    }
+
+    /* Header */
+    header {
+      margin-bottom: 2.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    header h1 {
+      font-size: 1.75rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    header p {
+      margin-top: 0.5rem;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .header-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .kakao-bar {
+      flex-shrink: 0;
+      font-size: 0.8rem;
+    }
+
+    .kakao-bar a,
+    .kakao-bar button {
+      font-family: inherit;
+      font-size: 0.8rem;
+      color: var(--accent);
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.35rem 0.65rem;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .kakao-bar a:hover,
+    .kakao-bar button:hover {
+      background: var(--accent-light);
+    }
+
+    .kakao-notice {
+      margin-top: 0.75rem;
+      padding: 0.75rem 1rem;
+      background: #fff8e6;
+      border: 1px solid #f0dfa3;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      color: #7a5c00;
+    }
+
+    .kakao-notice a {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .research-bar {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 1.25rem;
+    }
+
+    .research-bar input {
+      flex: 1;
+      padding: 0.625rem 0.875rem;
+      font-size: 0.9rem;
+      font-family: inherit;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--text-primary);
+    }
+
+    .research-bar input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(44, 74, 110, 0.12);
+    }
+
+    .research-bar button {
+      padding: 0.625rem 1.125rem;
+      font-size: 0.9rem;
+      font-family: inherit;
+      font-weight: 500;
+      color: #fff;
+      background: var(--accent);
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .research-bar button:hover:not(:disabled) {
+      background: #243d5c;
+    }
+
+    .research-bar button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .research-results {
+      margin-bottom: 2rem;
+    }
+
+    .research-results.hidden {
+      display: none;
+    }
+
+    .research-results .result-body {
+      padding: 1rem 1.25rem 1.25rem;
+    }
+
+    .research-status {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+    }
+
+    .research-status.error {
+      color: #b42318;
+    }
+
+    .result-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .result-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .result-group h3 {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 0.625rem;
+    }
+
+    .result-list {
+      list-style: none;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .result-list li {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.85rem;
+    }
+
+    .result-list li:last-child {
+      border-bottom: none;
+    }
+
+    .result-list a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .result-list a:hover {
+      text-decoration: underline;
+    }
+
+    .result-snippet {
+      margin-top: 0.35rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .result-meta {
+      margin-top: 0.25rem;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .result-raw {
+      margin-top: 1rem;
+      padding: 0.875rem 1rem;
+      background: #f8f9fb;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.75rem;
+      line-height: 1.5;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--text-secondary);
+    }
+
+    .report-preview {
+      margin-bottom: 2rem;
+    }
+
+    .report-preview.hidden {
+      display: none;
+    }
+
+    .report-card {
+      padding: 1.25rem 1.5rem 1.5rem;
+    }
+
+    .report-card .report-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.4;
+      margin-bottom: 1rem;
+      padding-bottom: 0.875rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .report-block {
+      margin-bottom: 1.25rem;
+    }
+
+    .report-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .report-block-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .report-summary-text {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      white-space: pre-wrap;
+    }
+
+    .report-content-text,
+    .report-sources-text {
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      line-height: 1.75;
+      white-space: pre-wrap;
+    }
+
+    .report-sources-text {
+      padding: 0.875rem 1rem;
+      background: var(--accent-light);
+      border-radius: 6px;
+      font-size: 0.85rem;
+    }
+
+    .search-results-toggle {
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .search-results-toggle summary {
+      font-size: 0.85rem;
+      color: var(--accent);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .search-results-toggle[open] summary {
+      margin-bottom: 1rem;
+    }
+
+    /* Section */
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 1.25rem;
+      background: var(--accent-light);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header h2 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.01em;
+    }
+
+    .section-header .count {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Report list */
+    .report-list {
+      list-style: none;
+    }
+
+    .empty-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 3.5rem 1.5rem;
+      text-align: center;
+    }
+
+    .empty-state svg {
+      width: 40px;
+      height: 40px;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+      opacity: 0.6;
+    }
+
+    .empty-state p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .report-item {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .report-item:last-child {
+      border-bottom: none;
+    }
+
+    .report-item-head {
+      display: block;
+      width: 100%;
+      padding: 1rem 1.25rem;
+      text-align: left;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .report-item-head:hover {
+      background: var(--accent-light);
+    }
+
+    .report-item-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.4;
+    }
+
+    .report-item-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+      margin-top: 0.35rem;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .report-item-topic {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .report-item-summary {
+      margin-top: 0.5rem;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .report-item-body {
+      padding: 0 1.25rem 1.25rem;
+      border-top: 1px solid var(--border);
+      background: #fafbfc;
+    }
+
+    .report-item-body.hidden {
+      display: none;
+    }
+
+    .report-item-body .report-block {
+      margin-top: 1rem;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 2rem;
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-row">
+        <div>
+          <h1>방산 리서치 아카이브</h1>
+          <p>국방·방산 분야 리서치 보고서를 모아두는 아카이브입니다.</p>
+        </div>
+        <div class="kakao-bar" id="kakao-bar">
+          <span id="kakao-status-text">카카오 확인 중…</span>
+        </div>
+      </div>
+      <div class="kakao-notice hidden" id="kakao-notice"></div>
+      <div class="research-bar">
+        <input
+          type="text"
+          id="topic-input"
+          placeholder="관심 주제 키워드 입력 (예: 드론, KF-21, 방산 수출)"
+          autocomplete="off"
+        />
+        <button type="button" id="research-btn">리서치 실행</button>
+      </div>
+    </header>
+
+    <section class="research-results hidden" id="research-results" aria-labelledby="research-results-heading">
+      <div class="section-header">
+        <h2 id="research-results-heading">리서치 결과</h2>
+        <span class="count" id="research-keyword-tag">—</span>
+      </div>
+      <div class="result-body">
+        <p class="research-status" id="research-status"></p>
+
+        <section class="report-preview hidden" id="report-preview" aria-label="AI 보고서">
+          <p class="research-status error hidden" id="report-error"></p>
+          <article class="report-card">
+            <h3 class="report-title" id="report-title"></h3>
+            <div class="report-block">
+              <p class="report-block-label">요약</p>
+              <p class="report-summary-text" id="report-summary"></p>
+            </div>
+            <div class="report-block">
+              <p class="report-block-label">본문</p>
+              <div class="report-content-text" id="report-content"></div>
+            </div>
+            <div class="report-block">
+              <p class="report-block-label">출처</p>
+              <div class="report-sources-text" id="report-sources"></div>
+            </div>
+          </article>
+        </section>
+
+        <details class="search-results-toggle hidden" id="search-details">
+          <summary>검색 원문 보기</summary>
+          <div class="result-group">
+            <h3>글로벌 (Tavily)</h3>
+            <ul class="result-list" id="tavily-results"></ul>
+          </div>
+          <div class="result-group">
+            <h3>국내 (네이버 뉴스)</h3>
+            <ul class="result-list" id="naver-results"></ul>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section id="report-list-section" aria-labelledby="report-list-heading">
+      <div class="section-header">
+        <h2 id="report-list-heading">보고서 목록</h2>
+        <span class="count" id="report-list-count">0건</span>
+      </div>
+
+      <ul class="report-list" id="report-list">
+        <li class="empty-state">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
+          </svg>
+          <p>등록된 보고서가 없습니다.</p>
+        </li>
+      </ul>
+    </section>
+
+    <footer>
+      방산 리서치 아카이브
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var topicInput = document.getElementById("topic-input");
+      var researchBtn = document.getElementById("research-btn");
+      var resultsSection = document.getElementById("research-results");
+      var keywordTag = document.getElementById("research-keyword-tag");
+      var statusEl = document.getElementById("research-status");
+      var tavilyList = document.getElementById("tavily-results");
+      var naverList = document.getElementById("naver-results");
+      var searchDetails = document.getElementById("search-details");
+      var reportPreview = document.getElementById("report-preview");
+      var reportError = document.getElementById("report-error");
+      var reportTitle = document.getElementById("report-title");
+      var reportSummary = document.getElementById("report-summary");
+      var reportContent = document.getElementById("report-content");
+      var reportSources = document.getElementById("report-sources");
+      var reportListEl = document.getElementById("report-list");
+      var reportListCount = document.getElementById("report-list-count");
+      var kakaoBar = document.getElementById("kakao-bar");
+      var kakaoStatusText = document.getElementById("kakao-status-text");
+      var kakaoNotice = document.getElementById("kakao-notice");
+
+      function escapeHtml(text) {
+        return String(text || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function renderList(el, items, emptyMessage) {
+        if (!items || !items.length) {
+          el.innerHTML =
+            '<li><span class="result-snippet">' +
+            escapeHtml(emptyMessage) +
+            "</span></li>";
+          return;
+        }
+
+        el.innerHTML = items
+          .map(function (item) {
+            var title = escapeHtml(item.title || "(제목 없음)");
+            var url = escapeHtml(item.url || "#");
+            var snippet = escapeHtml(
+              item.content || item.description || item.snippet || ""
+            );
+            var meta = escapeHtml(item.pubDate || item.published_date || "");
+
+            return (
+              "<li>" +
+              '<a href="' +
+              url +
+              '" target="_blank" rel="noopener noreferrer">' +
+              title +
+              "</a>" +
+              (snippet ? '<p class="result-snippet">' + snippet + "</p>" : "") +
+              (meta ? '<p class="result-meta">' + meta + "</p>" : "") +
+              "</li>"
+            );
+          })
+          .join("");
+      }
+
+      function normalizeTavilyItems(data) {
+        if (!data || data.error) return [];
+        return (data.results || []).map(function (item) {
+          return {
+            title: item.title,
+            url: item.url,
+            content: item.content,
+            published_date: item.published_date,
+          };
+        });
+      }
+
+      function normalizeNaverItems(data) {
+        if (!data || data.error) return [];
+        return data.items || [];
+      }
+
+      function showKakaoNotice(html) {
+        kakaoNotice.innerHTML = html;
+        kakaoNotice.classList.remove("hidden");
+      }
+
+      function hideKakaoNotice() {
+        kakaoNotice.classList.add("hidden");
+        kakaoNotice.innerHTML = "";
+      }
+
+      function updateKakaoBar(data) {
+        if (!data || !data.configured) {
+          kakaoStatusText.textContent = "카카오 미설정";
+          return;
+        }
+        if (data.connected) {
+          kakaoBar.innerHTML =
+            '<span style="color:var(--text-secondary);margin-right:0.5rem">카카오 연동됨</span>' +
+            '<button type="button" id="kakao-logout-btn">연동 해제</button>';
+          document.getElementById("kakao-logout-btn").addEventListener("click", function () {
+            fetch("/api/kakao/logout", { method: "POST", credentials: "same-origin" })
+              .then(function () { loadKakaoStatus(); });
+          });
+        } else {
+          kakaoBar.innerHTML =
+            '<a href="/api/kakao/login">카카오 로그인</a>';
+        }
+      }
+
+      function loadKakaoStatus() {
+        return fetch("/api/kakao/status", { credentials: "same-origin" })
+          .then(function (res) { return res.json(); })
+          .then(updateKakaoBar)
+          .catch(function () {
+            kakaoStatusText.textContent = "카카오 상태 확인 실패";
+          });
+      }
+
+      function sendReportKakao(report) {
+        if (!report || !report.id) return Promise.resolve();
+        return fetch("/api/kakao/send", {
+          method: "POST",
+          credentials: "same-origin",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            report_id: report.id,
+            title: report.title,
+            summary: report.summary,
+          }),
+        }).then(function (res) {
+          return res.json().then(function (data) {
+            if (res.status === 401 && data.login_required) {
+              showKakaoNotice(
+                '카카오 로그인이 필요합니다. <a href="' +
+                  escapeHtml(data.login_url || ("/api/kakao/login?state=report_" + report.id)) +
+                  '">카카오 로그인</a> 후 다시 시도해 주세요.'
+              );
+              return { login_required: true };
+            }
+            if (!res.ok) throw new Error(data.error || "카카오톡 전송 실패");
+            hideKakaoNotice();
+            return data;
+          });
+        });
+      }
+
+      function handleKakaoCallback() {
+        var params = new URLSearchParams(window.location.search);
+        var kakao = params.get("kakao");
+        var reportId = params.get("report_id");
+
+        if (kakao === "error") {
+          showKakaoNotice("카카오 로그인이 취소되었거나 실패했습니다.");
+          window.history.replaceState({}, "", "/");
+          return;
+        }
+
+        if (kakao === "connected") {
+          loadKakaoStatus().then(function () {
+            if (reportId) {
+              fetch("/api/reports?id=" + encodeURIComponent(reportId), { credentials: "same-origin" })
+                .then(function (res) { return res.json(); })
+                .then(function (data) {
+                  if (data.report) {
+                    return sendReportKakao(data.report).then(function (result) {
+                      if (result && !result.login_required) {
+                        showKakaoNotice("카카오톡으로 보고서를 보냈습니다.");
+                      }
+                    });
+                  }
+                });
+            } else {
+              showKakaoNotice("카카오 로그인이 완료되었습니다.");
+            }
+          });
+          window.history.replaceState({}, "", "/");
+        }
+      }
+
+      function formatSearchQueryNote(data) {
+        if (!data.search_queries) return "";
+        var q = data.search_queries;
+        var parts = [];
+        if (q.tavily && q.tavily.length) {
+          parts.push("글로벌: " + q.tavily.join(" · "));
+        }
+        if (q.naver) {
+          parts.push("국내: " + q.naver);
+        }
+        return parts.length ? " (" + parts.join(" | ") + ")" : "";
+      }
+
+      function formatDate(iso) {
+        if (!iso) return "—";
+        var d = new Date(iso);
+        if (isNaN(d.getTime())) return iso;
+        return (
+          d.getFullYear() +
+          "." +
+          String(d.getMonth() + 1).padStart(2, "0") +
+          "." +
+          String(d.getDate()).padStart(2, "0") +
+          " " +
+          String(d.getHours()).padStart(2, "0") +
+          ":" +
+          String(d.getMinutes()).padStart(2, "0")
+        );
+      }
+
+      function renderReportList(reports, options) {
+        var opts = options || {};
+        if (!reports || !reports.length) {
+          reportListCount.textContent = "0건";
+          reportListEl.innerHTML =
+            '<li class="empty-state">' +
+            '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">' +
+            '<path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />' +
+            "</svg>" +
+            "<p>등록된 보고서가 없습니다.</p>" +
+            "</li>";
+          return;
+        }
+
+        reportListCount.textContent = reports.length + "건";
+        reportListEl.innerHTML = reports
+          .map(function (item) {
+            return (
+              '<li class="report-item" data-id="' +
+              item.id +
+              '">' +
+              '<button type="button" class="report-item-head" aria-expanded="false">' +
+              '<div class="report-item-title">' +
+              escapeHtml(item.title) +
+              "</div>" +
+              '<div class="report-item-meta">' +
+              '<span class="report-item-topic">' +
+              escapeHtml(item.topic) +
+              "</span>" +
+              "<span>" +
+              escapeHtml(formatDate(item.created_at)) +
+              "</span>" +
+              "</div>" +
+              (item.summary
+                ? '<p class="report-item-summary">' +
+                  escapeHtml(item.summary) +
+                  "</p>"
+                : "") +
+              "</button>" +
+              '<div class="report-item-body hidden">' +
+              '<div class="report-block"><p class="report-block-label">요약</p><p class="report-summary-text">' +
+              escapeHtml(item.summary || "—") +
+              "</p></div>" +
+              '<div class="report-block"><p class="report-block-label">본문</p><div class="report-content-text">' +
+              escapeHtml(item.content || "—") +
+              "</div></div>" +
+              '<div class="report-block"><p class="report-block-label">출처</p><div class="report-sources-text">' +
+              escapeHtml(item.sources || "—") +
+              "</div></div>" +
+              "</div></li>"
+            );
+          })
+          .join("");
+
+        reportListEl.querySelectorAll(".report-item-head").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var item = btn.closest(".report-item");
+            var body = item.querySelector(".report-item-body");
+            var open = body.classList.toggle("hidden") === false;
+            btn.setAttribute("aria-expanded", open ? "true" : "false");
+          });
+        });
+
+        if (opts.expandFirst) {
+          var firstItem = reportListEl.querySelector(".report-item");
+          if (firstItem) {
+            var firstBody = firstItem.querySelector(".report-item-body");
+            var firstBtn = firstItem.querySelector(".report-item-head");
+            if (firstBody) firstBody.classList.remove("hidden");
+            if (firstBtn) firstBtn.setAttribute("aria-expanded", "true");
+          }
+        }
+      }
+
+      function loadReportList(options) {
+        return fetch("/api/reports")
+          .then(function (res) {
+            return res.json().then(function (data) {
+              if (!res.ok) {
+                throw new Error(data.error || "보고서 목록 로드 실패");
+              }
+              renderReportList(data.reports || [], options);
+              return data.reports || [];
+            });
+          })
+          .catch(function (err) {
+            reportListCount.textContent = "—";
+            reportListEl.innerHTML =
+              '<li class="empty-state"><p>' +
+              escapeHtml(err.message) +
+              "</p></li>";
+          });
+      }
+
+      function renderReport(report) {
+        reportError.classList.add("hidden");
+        reportError.textContent = "";
+
+        if (!report || (!report.title && !report.summary && !report.content)) {
+          reportPreview.classList.add("hidden");
+          return;
+        }
+
+        reportTitle.textContent = report.title || "(제목 없음)";
+        reportSummary.textContent = report.summary || "—";
+        reportContent.textContent = report.content || "—";
+        reportSources.textContent = report.sources || "—";
+        reportPreview.classList.remove("hidden");
+      }
+
+      function showReportError(message) {
+        reportPreview.classList.remove("hidden");
+        reportError.textContent = message;
+        reportError.classList.remove("hidden");
+        reportTitle.textContent = "보고서 작성 실패";
+        reportSummary.textContent = "—";
+        reportContent.textContent = "—";
+        reportSources.textContent = "—";
+      }
+
+      function runResearch() {
+        var keyword = (topicInput.value || "").trim();
+        if (!keyword) {
+          topicInput.focus();
+          statusEl.textContent = "주제 키워드를 입력해 주세요.";
+          statusEl.className = "research-status error";
+          resultsSection.classList.remove("hidden");
+          return;
+        }
+
+        researchBtn.disabled = true;
+        researchBtn.textContent = "리서치 중…";
+        resultsSection.classList.remove("hidden");
+        reportPreview.classList.add("hidden");
+        searchDetails.classList.add("hidden");
+        keywordTag.textContent = keyword;
+        statusEl.textContent = "검색 및 AI 보고서 작성 중… (30초~1분 소요)";
+        statusEl.className = "research-status";
+        tavilyList.innerHTML = '<li><span class="result-snippet">검색 중…</span></li>';
+        naverList.innerHTML = '<li><span class="result-snippet">검색 중…</span></li>';
+
+        fetch("/api/research", {
+          method: "POST",
+          credentials: "same-origin",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ keyword: keyword }),
+        })
+          .then(function (res) {
+            return res.json().then(function (data) {
+              if (!res.ok) {
+                var msg = data.error || "리서치 요청 실패";
+                if (data.hint) msg += " — " + data.hint;
+                throw new Error(msg);
+              }
+              return data;
+            });
+          })
+          .then(function (data) {
+            var tavilyItems = normalizeTavilyItems(data.tavily);
+            var naverItems = normalizeNaverItems(data.naver);
+
+            if (data.tavily && data.tavily.error) {
+              renderList(tavilyList, [], "오류: " + data.tavily.error);
+            } else {
+              renderList(
+                tavilyList,
+                tavilyItems,
+                "검색 결과가 없습니다."
+              );
+            }
+
+            if (data.naver && data.naver.error) {
+              renderList(naverList, [], "오류: " + data.naver.error);
+            } else {
+              renderList(
+                naverList,
+                naverItems,
+                "검색 결과가 없습니다."
+              );
+            }
+
+            searchDetails.classList.remove("hidden");
+
+            var queryNote = formatSearchQueryNote(data);
+
+            if (data.report && (data.report.title || data.report.summary || data.report.content)) {
+              renderReport(data.report);
+              var statusParts =
+                "보고서 작성 완료 · 글로벌 " +
+                tavilyItems.length +
+                "건 · 국내 " +
+                naverItems.length +
+                "건" +
+                queryNote;
+              if (data.saved_report) {
+                statusParts += " · 저장됨";
+                if (data.kakao_sent) {
+                  statusParts += " · 카카오톡 전송됨";
+                  hideKakaoNotice();
+                } else if (data.kakao_login_required) {
+                  statusParts += " · 카카오 로그인 필요";
+                  showKakaoNotice(
+                    '보고서를 카카오톡으로 받으려면 <a href="' +
+                      escapeHtml(data.kakao_login_url || ("/api/kakao/login?state=report_" + data.saved_report.id)) +
+                      '">카카오 로그인</a>을 진행해 주세요.'
+                  );
+                } else if (data.kakao_error) {
+                  statusParts += " · 카카오 전송 실패";
+                }
+                loadReportList({ expandFirst: true }).then(function () {
+                  var section = document.getElementById("report-list-section");
+                  if (section) {
+                    section.scrollIntoView({ behavior: "smooth", block: "start" });
+                  }
+                });
+              } else if (data.save_error) {
+                statusParts += " · 저장 실패: " + data.save_error;
+              }
+              statusEl.textContent = statusParts;
+            } else if (data.report_error) {
+              showReportError("보고서 작성 실패: " + data.report_error);
+              statusEl.textContent =
+                "검색 완료 · 보고서 작성 실패 (잠시 후 다시 시도해 주세요)" +
+                queryNote;
+              statusEl.className = "research-status error";
+            } else {
+              statusEl.textContent =
+                "글로벌 " +
+                tavilyItems.length +
+                "건 · 국내 " +
+                naverItems.length +
+                "건" +
+                queryNote;
+            }
+
+            if (!data.report_error) {
+              statusEl.className = "research-status";
+            }
+          })
+          .catch(function (err) {
+            statusEl.textContent = err.message || "검색 중 오류가 발생했습니다.";
+            statusEl.className = "research-status error";
+            tavilyList.innerHTML = "";
+            naverList.innerHTML = "";
+          })
+          .finally(function () {
+            researchBtn.disabled = false;
+            researchBtn.textContent = "리서치 실행";
+          });
+      }
+
+      researchBtn.addEventListener("click", runResearch);
+      topicInput.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") runResearch();
+      });
+
+      loadReportList();
+      loadKakaoStatus();
+      handleKakaoCallback();
+    })();
+  </script>
+</body>
+</html>
