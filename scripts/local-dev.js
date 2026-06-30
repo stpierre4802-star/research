@@ -31,7 +31,21 @@ const API_ROUTES = {
   "/api/research": "../api/research.js",
   "/api/reports": "../api/reports.js",
   "/api/kakao": "../api/kakao.js",
+  "/api/analyze-file": "../api/analyze-file.js",
 };
+
+function readRawBody(req) {
+  return new Promise(function (resolve, reject) {
+    const chunks = [];
+    req.on("data", function (chunk) {
+      chunks.push(chunk);
+    });
+    req.on("end", function () {
+      resolve(Buffer.concat(chunks));
+    });
+    req.on("error", reject);
+  });
+}
 
 function readBody(req) {
   return new Promise(function (resolve, reject) {
@@ -130,14 +144,23 @@ async function handleApi(pathname, req, res) {
 
   const body =
     req.method === "POST" || req.method === "PUT" || req.method === "PATCH"
-      ? await readBody(req)
+      ? normalized === "/api/analyze-file"
+        ? {}
+        : await readBody(req)
       : {};
+
+  const rawBody =
+    normalized === "/api/analyze-file" &&
+    (req.method === "POST" || req.method === "PUT" || req.method === "PATCH")
+      ? await readRawBody(req)
+      : null;
 
   const mockReq = {
     method: req.method,
     query: query,
     body: body,
     headers: req.headers,
+    rawBody: rawBody,
   };
 
   await handler(mockReq, createRes(res));
@@ -216,6 +239,7 @@ server.listen(PORT, function () {
   console.log("  http://localhost:" + PORT + "/api/gemini    Gemini (POST)");
   console.log("  http://localhost:" + PORT + "/api/research  리서치 (POST)");
   console.log("  http://localhost:" + PORT + "/api/reports   보고서 목록 (GET)");
+  console.log("  http://localhost:" + PORT + "/api/analyze-file  파일 분석 (POST)");
   console.log("");
   console.log("  Vercel CLI와 동일하게 테스트: npm run dev:vercel");
   console.log("  (최초 1회 vercel login 필요)");

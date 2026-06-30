@@ -18,6 +18,9 @@
     },
     "api/kakao.js": {
       "maxDuration": 30
+    },
+    "api/analyze-file.js": {
+      "maxDuration": 120
     }
   },
   "rewrites": [
