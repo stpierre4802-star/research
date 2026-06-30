@@ -18,8 +18,10 @@ echo     TAVILY_API_KEY, NAVER_CLIENT_ID, NAVER_CLIENT_SECRET
 echo     GEMINI_API_KEY, GEMINI_MODEL
 echo     APP_BASE_URL, KAKAO_REST_API_KEY, KAKAO_REDIRECT_URI
 echo.
-echo  4) Deploy 후 APP_BASE_URL / KAKAO_REDIRECT_URI 를
-echo     실제 Vercel URL로 업데이트하고 Redeploy
+echo  4) Environment Variables 예시 (Production):
+echo     APP_BASE_URL=https://research-leohyeong.vercel.app
+echo     KAKAO_REDIRECT_URI=https://research-leohyeong.vercel.app/api/kakao/callback
+echo     (변경 후 Vercel Redeploy 필요)
 echo.
 echo  CLI 로그인 후 배포: npx vercel login ^&^& npx vercel --prod
 echo.
